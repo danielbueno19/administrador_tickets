@@ -1,0 +1,17 @@
+
+services:
+  # config MySql
+  db:
+    image: mysql:latest
+    ports:
+      - "3307:3306"
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "@12345"
+      MYSQL_DATABASE: administrar_data_ticket
+
+  adminer:
+    image: adminer:latest
+    restart: always
+    ports:
+      - "8888:8080"
