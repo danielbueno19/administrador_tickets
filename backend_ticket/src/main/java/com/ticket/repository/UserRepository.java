@@ -1,6 +1,6 @@
 package com.ticket.repository;
 
-import com.ticket.domain.User;
+import com.ticket.domain.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
