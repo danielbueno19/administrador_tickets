@@ -25,7 +25,9 @@ public class Event {
 
     @Column(nullable = false)
     private String name;
+    @Column(name = "event_start")
     private LocalDateTime start;
+    @Column(name = "event_end")
     private LocalDateTime end;
 
     @Column(nullable = false)
