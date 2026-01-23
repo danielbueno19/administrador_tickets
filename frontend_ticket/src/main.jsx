@@ -7,7 +7,10 @@ import keycloak from './config/KeycloakService.js';
 import store from './store.js';
 import { Provider } from 'react-redux';
 
-keycloak.init({ onLoad: 'check-sso' }).then(() => {
+keycloak.init({ 
+  onLoad: 'login-required',
+  checkLoginIframe: false
+}).then(() => {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <BrowserRouter>
