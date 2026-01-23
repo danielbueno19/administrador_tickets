@@ -1,4 +1,4 @@
-package com.ticket.domain;
+package com.ticket.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,7 +25,9 @@ public class Event {
 
     @Column(nullable = false)
     private String name;
+    @Column(name = "event_start")
     private LocalDateTime start;
+    @Column(name = "event_end")
     private LocalDateTime end;
 
     @Column(nullable = false)
