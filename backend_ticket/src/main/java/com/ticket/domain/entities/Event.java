@@ -1,6 +1,7 @@
 package com.ticket.domain.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
@@ -35,7 +36,7 @@ public class Event {
     private LocalDateTime salesStart;
     private LocalDateTime salesEnd;
 
-    @Column(nullable = false)
+    @NotNull
     @Enumerated(EnumType.STRING)
     private EventStatusEnum status;
 
