@@ -28,7 +28,7 @@ public class EventServiceImpl implements EventService {
         List<TicketType> ticketTypesToCreate = event.getTicketTypes().stream()
                 .map(ticketType -> {
                     TicketType ticketTypeToCreate = new TicketType();
-                    ticketTypeToCreate.setName(ticketTypeToCreate.getName());
+                    ticketTypeToCreate.setName(ticketType.getName());
                     ticketTypeToCreate.setPrice(ticketType.getPrice());
                     ticketTypeToCreate.setDescription(ticketType.getDescription());
                     ticketTypeToCreate.setTotalAvailable(ticketType.getTotalAvailable());
