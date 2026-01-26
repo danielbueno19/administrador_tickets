@@ -3,6 +3,7 @@ package com.ticket.domain.dtos;
 import com.ticket.domain.entities.EventStatusEnum;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +23,7 @@ public class CreateEventRequestDto {
     private String venue;
     private LocalDateTime salesStart;
     private LocalDateTime salesEnd;
-    @NotEmpty(message = "Event status must be provided")
+    @NotNull(message = "Event status must be provided")
     private EventStatusEnum status;
     @NotEmpty(message = "At least one ticket type is required")
     private List<CreateTicketTypeRequestDto> ticketTypes;
