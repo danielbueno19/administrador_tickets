@@ -15,20 +15,26 @@ export default function EventListPage() {
   const fetchEvents = async (page) => {
     setLoading(true);
     try {
-      let data = await listEvents({ page, size });
-        data = data.map(({ id, name, start, end, venue, status }) => ({
-        id,
-        name,
-        start,
-        end,
-        venue,
-        status
+      let response = await listEvents({ page, size });
+      // El backend devuelve un objeto paginado con content
+      if (response.content && Array.isArray(response.content)) {
+        const data = response.content.map(({ id, name, start, end, venue, status }) => ({
+          id,
+          name,
+          start,
+          end,
+          venue,
+          status
         }));
-      setEvents(data);
-      dispatch(setEventList(data))
-
+        setEvents(data);
+        dispatch(setEventList(data));
+      } else {
+        console.error('Content is not an array:', response);
+        setEvents([]);
+      }
     } catch (error) {
       console.error('Error fetching events:', error);
+      setEvents([]);
     } finally {
       setLoading(false);
     }
