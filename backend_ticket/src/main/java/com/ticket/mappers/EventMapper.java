@@ -2,10 +2,9 @@ package com.ticket.mappers;
 
 import com.ticket.domain.CreateEventRequest;
 import com.ticket.domain.CreateTicketTypeRequest;
-import com.ticket.domain.dtos.CreateEventRequestDto;
-import com.ticket.domain.dtos.CreateEventResponseDto;
-import com.ticket.domain.dtos.CreateTicketTypeRequestDto;
+import com.ticket.domain.dtos.*;
 import com.ticket.domain.entities.Event;
+import com.ticket.domain.entities.TicketType;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
@@ -17,4 +16,8 @@ public interface EventMapper {
     CreateEventRequest fromDto(CreateEventRequestDto dto);
 
     CreateEventResponseDto toDto(Event event);
+
+    ListEventTicketTypeResponseDto toDto(TicketType ticketType);
+
+    ListEventResponseDto toListEventResponseDto(Event event);
 }
