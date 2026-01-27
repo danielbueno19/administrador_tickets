@@ -34,9 +34,15 @@ export const updateToken = (successCallback) => {
     if (refreshed) {
       console.log("Token refreshed");
     }
-    successCallback();
+    if (keycloak.authenticated) {
+      successCallback();
+    } else {
+      console.error("User not authenticated after token update");
+      login();
+    }
   }).catch(() => {
     console.error("Failed to refresh token");
+    login();
   });
 };
 
