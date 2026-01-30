@@ -3,6 +3,7 @@ package com.ticket.controller;
 import com.ticket.domain.CreateEventRequest;
 import com.ticket.domain.dtos.CreateEventRequestDto;
 import com.ticket.domain.dtos.CreateEventResponseDto;
+import com.ticket.domain.dtos.GetEventDetailsResponseDto;
 import com.ticket.domain.dtos.ListEventResponseDto;
 import com.ticket.domain.entities.Event;
 import com.ticket.mappers.EventMapper;
@@ -43,6 +44,15 @@ public class EventController {
         Page<Event> events = eventService.listEventsForOrganizer(userId, pageable);
 
         return ResponseEntity.ok(events.map(eventMapper::toListEventResponseDto));
+    }
+
+    @GetMapping("/{eventId}")
+    public ResponseEntity<GetEventDetailsResponseDto> getEvent(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID eventId){
+        UUID userId = parseUserId(jwt);
+        return eventService.getEventForOrganizer(userId, eventId)
+                .map(eventMapper::toGetEventDetailsResponseDto)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     private  UUID parseUserId(Jwt jwt){
