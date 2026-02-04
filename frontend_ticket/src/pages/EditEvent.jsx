@@ -76,7 +76,7 @@ export default function EditEvent() {
       const token = getToken();
 
       const response = await apiConnector(
-        "POST",
+        "PUT",
         `${update_event_url}/${id}`,
         eventData,
         {
