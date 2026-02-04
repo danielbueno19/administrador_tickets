@@ -1,6 +1,7 @@
 package com.ticket.service;
 
 import com.ticket.domain.CreateEventRequest;
+import com.ticket.domain.UpdateEventRequest;
 import com.ticket.domain.entities.Event;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -12,4 +13,5 @@ public interface EventService {
     Event createEvent(UUID organizerId, CreateEventRequest event);
     Page<Event> listEventsForOrganizer(UUID organizerId, Pageable pageable);
     Optional<Event> getEventForOrganizer(UUID organizerId, UUID id);
+    Event updateEventForOrganizer(UUID organizerId, UUID id, UpdateEventRequest event);
 }

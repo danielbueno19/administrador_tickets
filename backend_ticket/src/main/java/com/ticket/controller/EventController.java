@@ -1,10 +1,8 @@
 package com.ticket.controller;
 
 import com.ticket.domain.CreateEventRequest;
-import com.ticket.domain.dtos.CreateEventRequestDto;
-import com.ticket.domain.dtos.CreateEventResponseDto;
-import com.ticket.domain.dtos.GetEventDetailsResponseDto;
-import com.ticket.domain.dtos.ListEventResponseDto;
+import com.ticket.domain.UpdateEventRequest;
+import com.ticket.domain.dtos.*;
 import com.ticket.domain.entities.Event;
 import com.ticket.mappers.EventMapper;
 import com.ticket.service.EventService;
@@ -29,7 +27,8 @@ public class EventController {
     private final EventService eventService;
 
     @PostMapping
-    public ResponseEntity<CreateEventResponseDto> createEvent(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody CreateEventRequestDto createEventRequestDto){
+    public ResponseEntity<CreateEventResponseDto> createEvent(@AuthenticationPrincipal Jwt jwt,
+                                                              @Valid @RequestBody CreateEventRequestDto createEventRequestDto){
         CreateEventRequest createEventRequest = eventMapper.fromDto(createEventRequestDto);
         UUID userId = parseUserId(jwt);
         Event createdEvent = eventService.createEvent(userId, createEventRequest);
@@ -55,6 +54,17 @@ public class EventController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PutMapping("/{eventId}")
+    public ResponseEntity<UpdateEventResponseDto> updateEvent(@AuthenticationPrincipal Jwt jwt,
+                                                              @PathVariable UUID eventId,
+                                                              @Valid @RequestBody UpdateEventRequestDto updateEventRequestDto){
+        UpdateEventRequest updateEventRequest = eventMapper.fromDto(updateEventRequestDto);
+        UUID userId = parseUserId(jwt);
+        Event updateEvent = eventService.updateEventForOrganizer(userId, eventId, updateEventRequest);
+        UpdateEventResponseDto updateEventResponseDto = eventMapper.toUpdateEventResponseDto(updateEvent);
+
+        return ResponseEntity.ok(updateEventResponseDto);
+    }
     private  UUID parseUserId(Jwt jwt){
         return UUID.fromString(jwt.getSubject());
     }
