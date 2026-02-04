@@ -2,6 +2,8 @@ package com.ticket.mappers;
 
 import com.ticket.domain.CreateEventRequest;
 import com.ticket.domain.CreateTicketTypeRequest;
+import com.ticket.domain.UpdateEventRequest;
+import com.ticket.domain.UpdateTicketTypeRequest;
 import com.ticket.domain.dtos.*;
 import com.ticket.domain.entities.Event;
 import com.ticket.domain.entities.TicketType;
@@ -24,4 +26,12 @@ public interface EventMapper {
     GetEventDetailsTicketTypesResponseDto toGetEventDetailsTicketTypesResponseDto(TicketType ticketType);
 
     GetEventDetailsResponseDto toGetEventDetailsResponseDto(Event event);
+
+    UpdateTicketTypeRequest fromDto(UpdateTicketTypeRequestDto dto);
+
+    UpdateEventRequest fromDto(UpdateEventRequestDto dto);
+
+    UpdateTicketTypeResponseDto toUpdateTicketTypeResponseDto(TicketType ticketType);
+
+    UpdateEventResponseDto toUpdateEventResponseDto(Event event);
 }
