@@ -3,6 +3,10 @@ import { listEvents } from '../apis/connectors/listEvent';
 import { useDispatch } from 'react-redux';
 import { setEventList } from '../slices/EventListSlice';
 import { useNavigate } from 'react-router-dom';
+import { apiConnector } from '../apis/apiCaller';
+import { delete_event_url } from '../apis/urls';
+import toast from 'react-hot-toast';
+import { isLoggedIn, updateToken, getToken, login } from '../config/KeycloakService';
 
 export default function EventListPage() {
   const [events, setEvents] = useState([]);
@@ -49,8 +53,31 @@ export default function EventListPage() {
     navigate(`/events/edit/${eventId}`);
   };
 
-  const handleDelete = (eventId) => {
-    console.log(`Delete event: ${eventId}`);
+  const handleDelete = async (eventId) => {
+    if (!confirm('¿Estás seguro de eliminar este evento?')) return;
+    
+    if (!isLoggedIn()) {
+      login();
+      return;
+    }
+
+    try {
+      await new Promise((resolve) => updateToken(resolve));
+      const token = getToken();
+
+      await apiConnector(
+        "DELETE",
+        `/api/v1/events/${eventId}`,
+        null,
+        { Authorization: `Bearer ${token}` }
+      );
+
+      toast.success("Evento eliminado exitosamente!");
+      fetchEvents(page); // Recargar lista
+    } catch (err) {
+      console.error("Error eliminando evento:", err);
+      toast.error("Error al eliminar evento.");
+    }
   };
 
   const handleNextPage = () => {
