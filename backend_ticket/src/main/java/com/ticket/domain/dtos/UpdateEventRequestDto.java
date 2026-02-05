@@ -16,7 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateEventRequestDto {
-    @NotBlank(message = "Event ID must be provided")
+    @NotNull(message = "Event ID must be provided")
     private UUID id;
     @NotBlank(message = "Event name is required")
     private String name;
