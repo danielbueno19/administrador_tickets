@@ -71,7 +71,7 @@ public class EventController {
                                             @PathVariable UUID eventId){
         UUID userId = parseUserId(jwt);
         eventService.deleteEventForOrganizer(userId, eventId);
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
     }
 
     private  UUID parseUserId(Jwt jwt){

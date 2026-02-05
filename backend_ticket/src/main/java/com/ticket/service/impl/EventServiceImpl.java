@@ -4,6 +4,7 @@ import com.ticket.domain.CreateEventRequest;
 import com.ticket.domain.UpdateEventRequest;
 import com.ticket.domain.UpdateTicketTypeRequest;
 import com.ticket.domain.entities.Event;
+import com.ticket.domain.entities.EventStatusEnum;
 import com.ticket.domain.entities.TicketType;
 import com.ticket.domain.entities.User;
 import com.ticket.exceptions.EventNotFoundException;
@@ -135,5 +136,10 @@ public class EventServiceImpl implements EventService {
     @Transactional
     public void deleteEventForOrganizer(UUID organizerId, UUID id) {
         getEventForOrganizer(organizerId, id).ifPresent(eventRepository::delete);
+    }
+
+    @Override
+    public Page<Event> listPublishedEvents(Pageable pageable) {
+        return eventRepository.findByStatus(EventStatusEnum.PUBLISHED, pageable);
     }
 }
