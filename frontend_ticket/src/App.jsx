@@ -5,6 +5,7 @@ import Home from './pages/HomePage';
 import CreateEvent from './pages/CreateEvent';
 import EventListPage from './pages/ListEvent';
 import EditEvent from './pages/EditEvent';
+import PublicEvents from './pages/PublicEvents';
 
 // Dummy components for pages (replace with your actual components)
 // const Home = () => <div className="p-4 text-gray-800">Welcome to EventHub!</div>;
@@ -22,6 +23,8 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/public-events" element={<PublicEvents />} />
+        <Route path="/published-events" element={<PublicEvents />} />
         <Route path="/events" element={<EventListPage />} />
         <Route path="/events/edit/:id" element={<EditEvent />} />
         <Route path="/mytickets" element={<MyTickets />} />
