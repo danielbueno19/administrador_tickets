@@ -4,13 +4,16 @@ export default function PublicEvents() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(0);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const size = 10;
 
-  const fetchPublicEvents = async (page) => {
+  const fetchPublicEvents = async (page, query = '') => {
     setLoading(true);
     try {
+      const queryParam = query ? `&q=${encodeURIComponent(query)}` : '';
       const response = await fetch(
-        `/api/v1/published-events?page=${page}&size=${size}`
+        `/api/v1/published-events?page=${page}&size=${size}${queryParam}`
       );
       
       if (!response.ok) {
@@ -35,14 +38,33 @@ export default function PublicEvents() {
   };
 
   useEffect(() => {
-    fetchPublicEvents(page);
-  }, [page]);
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+      setPage(0);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    fetchPublicEvents(page, debouncedSearch);
+  }, [page, debouncedSearch]);
 
   if (loading) return <p className="text-center mt-10">Loading events...</p>;
 
   return (
     <div className="max-w-6xl mx-auto p-4">
       <h1 className="text-2xl font-bold mb-6">Public Events (Page {page})</h1>
+      
+      <div className="mb-6">
+        <input
+          type="text"
+          placeholder="Search events by name or venue..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
       <div className="flex flex-wrap gap-4">
         {events.map((event, index) => (
           <div
