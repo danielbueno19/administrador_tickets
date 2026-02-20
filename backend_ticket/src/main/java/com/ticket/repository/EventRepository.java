@@ -16,10 +16,10 @@ public interface EventRepository extends JpaRepository<Event, UUID> {
     Optional<Event> findByIdAndOrganizerId(UUID id, UUID organizerId);
     Page<Event> findByStatus(EventStatusEnum status, Pageable pageable);
 
-    @Query(value = "SELECT * FROM events WHERE " +
+    @Query(value = "SELECT * FROM event WHERE " +
             "status = 'PUBLISHED' AND " +
             "MATCH(name, venue) AGAINST(:searchTerm IN NATURAL LANGUAGE MODE)",
-            countQuery = "SELECT COUNT(*) FROM events WHERE " +
+            countQuery = "SELECT COUNT(*) FROM event WHERE " +
                     "status = 'PUBLISHED' AND " +
                     "MATCH(name, venue) AGAINST(:searchTerm IN NATURAL LANGUAGE MODE)",
             nativeQuery = true)
