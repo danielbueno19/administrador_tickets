@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
+import static com.ticket.utils.JwtUtil.parseUserId;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/events")
@@ -72,9 +74,5 @@ public class EventController {
         UUID userId = parseUserId(jwt);
         eventService.deleteEventForOrganizer(userId, eventId);
         return ResponseEntity.noContent().build();
-    }
-
-    private  UUID parseUserId(Jwt jwt){
-        return UUID.fromString(jwt.getSubject());
     }
 }

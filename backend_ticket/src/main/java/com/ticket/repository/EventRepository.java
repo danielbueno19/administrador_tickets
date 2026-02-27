@@ -25,4 +25,6 @@ public interface EventRepository extends JpaRepository<Event, UUID> {
             nativeQuery = true)
     Page<Event> searchEvens(@Param("searchTerm") String searchTerm, Pageable pageable);
 
+    Optional<Event> findByIdAndStatus(UUID id, EventStatusEnum status);
+
 }
