@@ -17,7 +17,7 @@ import static com.ticket.utils.JwtUtil.parseUserId;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("api/v1/events/{eventId}/ticket-types")
+@RequestMapping("/api/v1/events/{eventId}/ticket-types")
 public class TicketTypeController {
     private final TicketTypeService ticketTypeService;
 
