@@ -66,8 +66,8 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={() => {
-                    keycloak.clearToken();
-                    window.location.href = '/';
+                    toast.loading('Logging out...');
+                    keycloak.logout({ redirectUri: window.location.origin });
                 }}
                 className="px-3 py-1 rounded-md text-sm text-red-600 hover:underline"
               >
