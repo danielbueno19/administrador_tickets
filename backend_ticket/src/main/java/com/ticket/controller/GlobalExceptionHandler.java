@@ -18,6 +18,15 @@ import java.util.List;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(TicketNotFoundException.class)
+    public ResponseEntity<ErrorDto> ticketNotFoundException(TicketNotFoundException ex){
+        log.error("Caught TicketNotFoundException", ex);
+        ErrorDto errorDto = new ErrorDto();
+        errorDto.setError("Ticket not found");
+
+        return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(TicketSoldOutException.class)
     public ResponseEntity<ErrorDto> ticketSoldOutException(TicketSoldOutException ex){
         log.error("Caught TicketSoldOutException", ex);
