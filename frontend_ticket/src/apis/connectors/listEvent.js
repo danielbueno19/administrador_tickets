@@ -5,14 +5,14 @@ import { getToken,updateToken,isLoggedIn,login } from '../../config/KeycloakServ
 
 export const listEvents = async (queryParams) => {
   return new Promise((resolve, reject) => {
-
     updateToken(async () => {
       try {
-        if (!isLoggedIn()) {  // <-- call the function here
+        if (!isLoggedIn()) {
           login();
-          return; // prevent further execution after login redirect
+          return;
         }
         const token = getToken();
+        
         const headers = {
           Authorization: `Bearer ${token}`,
         };
@@ -25,8 +25,9 @@ export const listEvents = async (queryParams) => {
           queryParams
         );
 
-        resolve(response.data); // return response body only
+        resolve(response.data);
       } catch (error) {
+        console.error('API Error:', error.response?.status, error.response?.data);
         reject(error);
       }
     });
