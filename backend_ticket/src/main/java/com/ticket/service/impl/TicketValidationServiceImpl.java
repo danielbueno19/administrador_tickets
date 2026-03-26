@@ -7,12 +7,14 @@ import com.ticket.repository.QrCodeRepository;
 import com.ticket.repository.TicketRepository;
 import com.ticket.repository.TicketValidationRepository;
 import com.ticket.service.TicketValidationService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class TicketValidationServiceImpl implements TicketValidationService {
 
@@ -29,7 +31,7 @@ public class TicketValidationServiceImpl implements TicketValidationService {
         );
 
         Ticket ticket = qrCode.getTicket();
-        return getTicketValidation(ticket, TicketValidationMethodEnum.QR);
+        return getTicketValidation(ticket, TicketValidationMethodEnum.QR_CODE);
     }
 
     @Override

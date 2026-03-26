@@ -1,5 +1,5 @@
 package com.ticket.domain.entities;
 
 public enum TicketValidationMethodEnum {
-    QR, SCAN, MANUAL
+    QR_CODE, SCAN, MANUAL
 }
