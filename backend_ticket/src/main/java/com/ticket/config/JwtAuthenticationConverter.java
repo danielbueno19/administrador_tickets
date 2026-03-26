@@ -23,7 +23,7 @@ public class JwtAuthenticationConverter implements Converter<Jwt, JwtAuthenticat
     }
 
     private Collection<GrantedAuthority> extractAuthorities(Jwt jwt) {
-        Map<String, Object> realmAccess = jwt.getClaim("realm_acces");
+        Map<String, Object> realmAccess = jwt.getClaim("realm_access");
 
         if(realmAccess == null || !realmAccess.containsKey("roles")){
             return Collections.emptyList();
@@ -32,8 +32,10 @@ public class JwtAuthenticationConverter implements Converter<Jwt, JwtAuthenticat
         List<String> roles = (List<String>) realmAccess.get("roles");
 
         return roles.stream()
-                .filter(role -> role.startsWith("ROLE_"))
-                .map(SimpleGrantedAuthority::new)
+                .map(role -> {
+                    String authority = role.startsWith("ROLE_") ? role : "ROLE_" + role;
+                    return new SimpleGrantedAuthority(authority);
+                })
                 .collect(Collectors.toList());
     }
 }
