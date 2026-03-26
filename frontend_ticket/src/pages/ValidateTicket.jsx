@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
+import { Html5QrcodeScanner } from 'html5-qrcode';
 import { validateTicket } from '../apis/connectors/validateTicket';
 
 export default function ValidateTicket() {
@@ -7,6 +8,29 @@ export default function ValidateTicket() {
   const [method, setMethod] = useState('MANUAL');
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const scannerRef = useRef(null);
+
+  useEffect(() => {
+    if (scanning) {
+      scannerRef.current = new Html5QrcodeScanner('qr-reader', { fps: 10, qrbox: 250 }, false);
+      scannerRef.current.render(
+        (decodedText) => {
+          scannerRef.current.clear();
+          setScanning(false);
+          setTicketId(decodedText);
+          setMethod('QR_CODE');
+          toast.success('QR scanned!');
+        },
+        () => {}
+      );
+    }
+    return () => {
+      if (scannerRef.current) {
+        scannerRef.current.clear().catch(() => {});
+      }
+    };
+  }, [scanning]);
 
   const handleSubmit = async (e) => {
     if (e) e.preventDefault();
@@ -49,6 +73,14 @@ export default function ValidateTicket() {
             <option value="QR_CODE">QR_CODE</option>
           </select>
         </div>
+        <button
+          type="button"
+          onClick={() => setScanning((prev) => !prev)}
+          className="w-full bg-gray-700 text-white py-2 rounded hover:bg-gray-800"
+        >
+          {scanning ? '⏹ Stop Scanner' : '📷 Scan QR with Camera'}
+        </button>
+        {scanning && <div id="qr-reader" className="w-full" />}
         <button
           type="button"
           onClick={handleSubmit}
